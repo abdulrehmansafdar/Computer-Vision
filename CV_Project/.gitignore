@@ -1,0 +1,39 @@
+# Dataset (downloadable from Kaggle - see README)
+data/
+*.zip
+*.gz
+*.tar
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Model weights (can be re-trained or downloaded)
+*.pth
+*.pt
+*.ckpt
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment
+.env
+venv/
+.venv/
+*/__pycache__/

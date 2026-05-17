@@ -1,0 +1,16 @@
+{
+  "test_accuracy": 0.982,
+  "weighted_precision": 0.9820377296578363,
+  "weighted_recall": 0.982,
+  "weighted_f1": 0.982000455289974,
+  "macro_precision": 0.9834840149839281,
+  "macro_recall": 0.9839070300036026,
+  "macro_f1": 0.9836772962623963,
+  "classes": [
+    "glioma",
+    "meningioma",
+    "no_tumor",
+    "pituitary"
+  ],
+  "best_val_accuracy": 0.983
+}

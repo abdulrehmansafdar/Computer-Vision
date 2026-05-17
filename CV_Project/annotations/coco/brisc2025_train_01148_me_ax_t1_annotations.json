@@ -1,0 +1,21 @@
+{
+  "image_path": "D:/UET/6th_semester/Computer Vision/CV_Project/data/classification_task/train/meningioma\\brisc2025_train_01148_me_ax_t1.jpg",
+  "class": "Meningioma",
+  "class_id": 1,
+  "annotations": [
+    {
+      "type": "bbox",
+      "class": 1,
+      "x1": 278,
+      "y1": 260,
+      "x2": 356,
+      "y2": 358
+    }
+  ],
+  "bbox": [
+    278,
+    260,
+    356,
+    358
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "image_path": "D:/UET/6th_semester/Computer Vision/CV_Project/data/classification_task/train/glioma\\brisc2025_train_00004_gl_ax_t1.jpg",
+  "class": "Glioma",
+  "class_id": 0,
+  "annotations": [
+    {
+      "type": "bbox",
+      "class": 0,
+      "x1": 140,
+      "y1": 294,
+      "x2": 198,
+      "y2": 348
+    }
+  ],
+  "bbox": [
+    140,
+    294,
+    198,
+    348
+  ]
+}

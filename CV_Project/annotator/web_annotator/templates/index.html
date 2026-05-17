@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Image Annotation Tool - BRISC Brain Tumor Dataset</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Medical Image Annotation Tool <span>BRISC Brain Tumor Dataset</span></h1>
+            <div class="toolbar">
+                <button onclick="loadAnnotations()" title="Load existing annotations (Ctrl+L)">Load Annotations</button>
+                <button onclick="showAbout()">About</button>
+                <button onclick="showShortcuts()">Shortcuts</button>
+            </div>
+        </header>
+
+        <div class="main-area">
+            <div class="panel panel-left">
+                <div class="panel-section">
+                    <h3>Dataset</h3>
+                    <select id="folderSelect" onchange="loadSelectedFolder()">
+                        <option value="">-- Select dataset folder --</option>
+                    </select>
+                    <div class="btn-row">
+                        <button onclick="document.getElementById('fileUpload').click()" class="btn-primary">Upload Images</button>
+                    </div>
+                    <input type="file" id="fileUpload" multiple accept="image/*" style="display:none" onchange="uploadFiles(event)">
+                </div>
+
+                <div class="panel-section">
+                    <h3>Image List</h3>
+                    <div id="imageList"></div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Navigation</h3>
+                    <div class="btn-row">
+                        <button onclick="prevImage()">&lt; Prev</button>
+                        <button onclick="nextImage()">Next &gt;</button>
+                    </div>
+                    <div style="text-align:center;font-size:11px;color:#6c7086;margin-top:4px" id="navInfo">No images</div>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="annotationCanvas"></canvas>
+                <div class="empty-state" id="emptyState">
+                    <div class="icon">&#x1F3E0;</div>
+                    <div>Select a dataset folder to begin</div>
+                    <div style="font-size:11px">Use the left panel to load images</div>
+                </div>
+            </div>
+
+            <div class="panel panel-right">
+                <div class="panel-section">
+                    <h3>Tools</h3>
+                    <div class="tool-btn-group">
+                        <button id="toolBbox" class="tool-active" onclick="setTool('bbox')">BBox</button>
+                        <button id="toolPolygon" onclick="setTool('polygon')">Polygon</button>
+                        <button id="toolBrush" onclick="setTool('brush')">Brush</button>
+                        <button id="toolPan" onclick="setTool('pan')">Pan</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Class</h3>
+                    <select id="classSelect" onchange="onClassChanged()"></select>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Zoom</h3>
+                    <div class="zoom-controls">
+                        <button onclick="zoomIn()">+</button>
+                        <button onclick="zoomOut()">-</button>
+                        <button onclick="resetZoom()">Reset</button>
+                    </div>
+                    <div style="font-size:11px;color:#6c7086;text-align:center;margin-top:4px" id="zoomLevel">100%</div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Edit</h3>
+                    <button onclick="undo()">Undo (Ctrl+Z)</button>
+                    <button onclick="clearAll()" class="btn-danger">Clear All</button>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Export Format</h3>
+                    <select id="formatSelect">
+                        <option value="coco">COCO</option>
+                        <option value="yolo">YOLO</option>
+                        <option value="custom" selected>Custom JSON</option>
+                    </select>
+                    <button onclick="saveAnnotations()" class="btn-primary">Save Annotations</button>
+                    <button onclick="saveMask()">Save Mask</button>
+                    <button onclick="exportAll()">Export All</button>
+                </div>
+
+                <div class="panel-section">
+                    <h3>Annotations (<span id="annCount">0</span>)</h3>
+                    <div id="annotationList"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span id="statusMessage">Ready</span>
+            <span id="statusInfo"></span>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

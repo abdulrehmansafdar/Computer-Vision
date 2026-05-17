@@ -1,0 +1,21 @@
+{
+  "image_path": "D:/UET/6th_semester/Computer Vision/CV_Project/data/classification_task/train/pituitary\\brisc2025_train_03559_pi_ax_t1.jpg",
+  "class": "Pituitary",
+  "class_id": 2,
+  "annotations": [
+    {
+      "type": "bbox",
+      "class": 2,
+      "x1": 212,
+      "y1": 178,
+      "x2": 289,
+      "y2": 259
+    }
+  ],
+  "bbox": [
+    212,
+    178,
+    289,
+    259
+  ]
+}

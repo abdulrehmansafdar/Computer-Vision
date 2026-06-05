@@ -18,6 +18,18 @@ Opens a web UI at **http://127.0.0.1:5001** where you can:
 2. Click "Detect Tumors"
 3. See detected tumors with bounding boxes, class labels, and confidence scores
 
+## Approach & Tools
+
+The BRISC dataset provides 512×512 brain MRI scans with segmentation masks (pixel values 1–8 for tumor sub-regions). Since YOLOv8 requires bounding boxes, we convert these masks to axis-aligned bounding boxes by finding non-zero pixel extents — merging all sub-regions into a single box per image. The tumor type (glioma / meningioma / pituitary) is read from the filename.
+
+Training is done on Google Colab (GPU) via the provided notebook. The fine-tuned model is then served locally through a Flask web interface.
+
+- **Framework:** PyTorch + Ultralytics YOLOv8
+- **Training:** Google Colab (T4 GPU), 50 epochs, AdamW, cosine LR
+- **Evaluation:** mAP@0.5, mAP@0.5:0.95, precision, recall
+- **Web UI:** Flask, drag-and-drop upload, real-time inference
+- **Format conversion:** NumPy-guided mask-to-bbox extraction
+
 ## Requirements
 
 - Python 3.8+

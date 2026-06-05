@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Segmentation Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Brain Tumor Segmentation</h1>
+            <p class="subtitle">U-Net Binary Segmentation on Brain MRI</p>
+        </header>
+
+        <div class="content">
+            <div class="panel model-info-panel">
+                <h2>Model Status</h2>
+                <div id="modelInfo" class="info-grid">
+                    <div class="loading">Loading model info...</div>
+                </div>
+            </div>
+
+            <div class="panel upload-panel">
+                <h2>Upload MRI Scan</h2>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12a9 9 0 1 1-9-9"></path>
+                            <path d="M12 8v8"></path>
+                            <path d="M8 12h8"></path>
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drop MRI image here or click to select</p>
+                    <p class="upload-hint">JPG, PNG &bull; Brain MRI scans</p>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                </div>
+                <button id="segmentBtn" class="btn btn-segment" style="display: none;">
+                    <span class="btn-icon">&#9670;</span> Segment Tumor
+                </button>
+            </div>
+
+            <div class="panel results-panel" id="resultsPanel" style="display: none;">
+                <h2>Segmentation Results</h2>
+
+                <div class="result-grid">
+                    <div class="result-card">
+                        <h3>Input</h3>
+                        <div class="result-image-container">
+                            <img id="inputImage" src="" alt="Input MRI">
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Overlay</h3>
+                        <div class="result-image-container">
+                            <img id="resultImage" src="" alt="Segmentation overlay">
+                        </div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Mask</h3>
+                        <div class="result-image-container">
+                            <img id="maskImage" src="" alt="Binary mask">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-value" id="tumorArea">0%</span>
+                        <span class="stat-label">Tumor Area</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="tumorPixels">0</span>
+                        <span class="stat-label">Tumor Pixels</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="statusStat">Done</span>
+                        <span class="stat-label">Status</span>
+                    </div>
+                </div>
+
+                <div class="file-info">
+                    <label>Image:</label>
+                    <p id="fileName">-</p>
+                </div>
+
+                <button id="anotherBtn" class="btn btn-secondary">Analyze Another Image</button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Brain Tumor Segmentation &bull; U-Net &bull; Computer Vision Project</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

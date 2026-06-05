@@ -34,9 +34,14 @@
 - [x] Actually train on Colab and download model
 - [x] Test web interface with fine-tuned model
 
-### Week 4 (Due: 02-06-2026)
-- [ ] Segmentation model training
-- [ ] Evaluation metrics
+### Week 4 (Due: 02-06-2026) - IN PROGRESS
+- [x] Segmentation data loader
+- [x] Segmentation model (U-Net)
+- [x] Training script
+- [x] Evaluation script (Dice, IoU)
+- [x] Colab notebook for GPU training
+- [x] Segmentation web interface (Flask, port 5002)
+- [x] Actually train on Colab and download model
 - [ ] Research paper writing
 - [ ] Video demo
 
@@ -107,7 +112,13 @@ data/
 - `src/detection/web_interface/` - Flask detection demo
 - `notebooks/detection_training.ipynb` - Colab notebook for GPU training
 - `data/detection_task/` - Detection-format dataset (3,344 train / 589 val / 860 test)
-- `src/segmentation/` - Segmentation models (U-Net/SAM)
+- `src/segmentation/` - Segmentation models (U-Net)
+- `src/segmentation/data.py` - Segmentation dataset + dataloader
+- `src/segmentation/model.py` - U-Net architecture
+- `src/segmentation/train.py` - Training script (BCE + Dice loss)
+- `src/segmentation/evaluate.py` - Dice & IoU evaluation
+- `src/segmentation/web_interface/` - Flask segmentation demo (port 5002)
+- `notebooks/segmentation_training.ipynb` - Colab notebook for GPU training
 
 ## Notes
 - Created: 08-05-2026

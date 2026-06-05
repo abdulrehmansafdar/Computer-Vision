@@ -18,7 +18,7 @@
 - **Week**: Week 5 (Day 4 of 7)
 - **Days until Week 5 deadline**: 4 days
 
-## Current Status: Week 3 IN PROGRESS
+## Current Status: Week 3 & 4 IN PROGRESS
 - [x] Dataset selection - DONE (BRISC Dataset)
 - [x] Dataset download - DONE (Downloaded 15,591 files)
 - [x] Project structure - DONE (Created directories)
@@ -28,9 +28,17 @@
 - [x] Classification training - DONE (ResNet50, 98.20% test accuracy)
 - [x] Detection data preparation - DONE (Seg masks → YOLO bboxes)
 - [x] Detection model wrapper - DONE (YOLOv8)
-- [x] Detection web interface - DONE (Flask, port 5001)
-- [ ] Detection Colab training - PENDING
-- [ ] Segmentation & evaluation - PENDING
+- [x] Detection web interface - DONE (Flask, port 5001, orange theme)
+- [x] Detection Colab training - DONE (best_model.pt in outputs/detection/)
+- [x] Segmentation data loader - DONE (Binary tumor segmentation)
+- [x] Segmentation model - DONE (U-Net PyTorch)
+- [x] Segmentation training script - DONE (BCE + Dice loss)
+- [x] Segmentation evaluate script - DONE (Dice, IoU metrics)
+- [x] Segmentation Colab notebook - DONE
+- [x] Segmentation web interface - DONE (Flask, port 5002, purple theme)
+- [ ] Segmentation Colab training - PENDING
+- [ ] Research paper writing - PENDING
+- [ ] Video demo - PENDING
 
 ## Phase Definitions
 - **Plan Mode**: Read-only, present findings for review

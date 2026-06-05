@@ -1,7 +1,7 @@
 # CV Project Context
 
 ## Current Date
-**08-05-2026 (Friday)**
+**05-06-2026 (Friday)**
 
 ## Calendar Timeline
 
@@ -14,17 +14,23 @@
 | Week 5 | 02-06-2026 to 08-06-2026 | 09-06-2026 (Monday) | Final evaluation, video recording, final package |
 
 ## Current Working Period
-- **Today**: Friday, May 8, 2026
-- **Week**: Week 1 (Day 4 of 7)
-- **Days until Week 1 deadline**: 4 days
+- **Today**: Friday, June 5, 2026
+- **Week**: Week 5 (Day 4 of 7)
+- **Days until Week 5 deadline**: 4 days
 
-## Current Status: Week 1 IN PROGRESS
+## Current Status: Week 3 IN PROGRESS
 - [x] Dataset selection - DONE (BRISC Dataset)
 - [x] Dataset download - DONE (Downloaded 15,591 files)
 - [x] Project structure - DONE (Created directories)
 - [x] Annotation tool - DONE (PyQt5 GUI created)
 - [x] 20 sample annotations - DONE (Created 20 auto-annotations)
-- [ ] Week 1 submission - PENDING
+- [x] Week 1 submission - DONE
+- [x] Classification training - DONE (ResNet50, 98.20% test accuracy)
+- [x] Detection data preparation - DONE (Seg masks → YOLO bboxes)
+- [x] Detection model wrapper - DONE (YOLOv8)
+- [x] Detection web interface - DONE (Flask, port 5001)
+- [ ] Detection Colab training - PENDING
+- [ ] Segmentation & evaluation - PENDING
 
 ## Phase Definitions
 - **Plan Mode**: Read-only, present findings for review

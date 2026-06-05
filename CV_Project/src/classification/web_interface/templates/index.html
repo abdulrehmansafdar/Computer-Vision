@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Classification Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Brain Tumor Classification</h1>
+            <p class="subtitle">Deep Learning Model Demonstration</p>
+        </header>
+
+        <div class="content">
+            <!-- Model Info Panel -->
+            <div class="panel model-info-panel">
+                <h2>Model Information</h2>
+                <div id="modelInfo" class="info-grid">
+                    <div class="loading">Loading model info...</div>
+                </div>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="panel upload-panel">
+                <h2>Upload Medical Image</h2>
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p class="upload-text">Drag and drop image here or click to select</p>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                </div>
+                <button id="uploadBtn" class="btn btn-primary" style="display: none;">Predict</button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="panel results-panel" id="resultsPanel" style="display: none;">
+                <h2>Prediction Result</h2>
+                
+                <!-- Image Display -->
+                <div class="result-image-container">
+                    <img id="resultImage" src="" alt="Uploaded image">
+                </div>
+
+                <!-- Prediction Result -->
+                <div class="prediction-result">
+                    <div class="prediction-class">
+                        <label>Predicted Class:</label>
+                        <div id="predictionClass" class="class-badge">-</div>
+                    </div>
+                    <div class="prediction-confidence">
+                        <label>Confidence:</label>
+                        <div id="predictionConfidence" class="confidence-value">-</div>
+                    </div>
+                </div>
+
+                <!-- Probability Chart -->
+                <div class="probabilities-container">
+                    <h3>Probability Distribution</h3>
+                    <div id="probabilitiesChart" class="probabilities-chart"></div>
+                </div>
+
+                <!-- File Info -->
+                <div class="file-info">
+                    <label>File Name:</label>
+                    <p id="fileName">-</p>
+                </div>
+
+                <button id="anotherBtn" class="btn btn-secondary">Upload Another Image</button>
+            </div>
+
+            <!-- Test Samples Info -->
+            <div class="panel test-samples-panel">
+                <h2>Available Test Samples</h2>
+                <div id="testSamples" class="test-samples-grid">
+                    <div class="loading">Loading test samples...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Brain Tumor Classification Model | Computer Vision Project</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

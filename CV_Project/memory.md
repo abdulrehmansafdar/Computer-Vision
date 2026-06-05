@@ -24,9 +24,15 @@
 - [x] Training plots: `outputs/classification/training_plots.png`
 - [x] Confusion matrix: `outputs/classification/confusion_matrix.png`
 
-### Week 3 (Due: 26-05-2026)
-- [ ] Object detection training
-- [ ] Testing and mAP evaluation
+### Week 3 (Due: 26-05-2026) - COMPLETED
+- [x] Detection data preparation (seg masks → YOLO bboxes)
+- [x] Detection model wrapper (YOLOv8)
+- [x] Training config script
+- [x] Evaluation script (mAP)
+- [x] Colab notebook for GPU training
+- [x] Detection web interface (Flask, port 5001)
+- [x] Actually train on Colab and download model
+- [x] Test web interface with fine-tuned model
 
 ### Week 4 (Due: 02-06-2026)
 - [ ] Segmentation model training
@@ -67,7 +73,8 @@ data/
 
 #### Image Details:
 - **Format**: PNG
-- **Size**: 256×256 pixels
+- **Size**: 512×512 pixels (segmentation)
+- **Size**: 256×256 pixels (classification)
 - **Modality**: T1-weighted CE-MRI
 - **Classes**: 4 (glioma, meningioma, pituitary, no_tumor)
 - **Views**: Axial, Sagittal, Coronal
@@ -92,7 +99,14 @@ data/
 - `src/classification/train.py` - Training script
 - `src/classification/evaluate.py` - Evaluation script
 - `notebooks/classification_training.ipynb` - Colab notebook for GPU training
-- `src/detection/` - Detection models (YOLO/RT-DETR)
+- `src/detection/` - Detection models (YOLOv8)
+- `src/detection/prepare_data.py` - Segmentation mask → YOLO bbox conversion
+- `src/detection/model.py` - YOLOv8 wrapper
+- `src/detection/train.py` - Training config
+- `src/detection/evaluate.py` - mAP evaluation
+- `src/detection/web_interface/` - Flask detection demo
+- `notebooks/detection_training.ipynb` - Colab notebook for GPU training
+- `data/detection_task/` - Detection-format dataset (3,344 train / 589 val / 860 test)
 - `src/segmentation/` - Segmentation models (U-Net/SAM)
 
 ## Notes
